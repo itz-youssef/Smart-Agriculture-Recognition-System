@@ -1,222 +1,43 @@
-# 🌱 Smart Agriculture Crop Disease Detection System
+# Smart Agriculture | Plant Disease Recognition
 
-An AI-powered Smart Agriculture Crop Disease Detection System designed to identify and classify plant diseases using Deep Learning, Computer Vision, and Transfer Learning techniques. The system helps farmers and agricultural researchers detect crop diseases in real time and receive treatment recommendations through an interactive web application.
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white) ![Gradio](https://img.shields.io/badge/Gradio-Interactive_Demo-F97316) ![Computer Vision](https://img.shields.io/badge/Computer_Vision-Image_Classification-2563EB)
 
----
+A computer vision coursework project investigating plant leaf disease classification and a practical inference interface. It includes the evaluation notebook and a PyTorch VGG-style classifier served through Gradio.
 
-## Features
+## Inference architecture
 
-* Real-time plant disease prediction
-* Automatic crop disease classification
-* Upload plant leaf images for instant analysis
-* Confidence score visualization
-* Disease treatment recommendations
-* Grad-CAM visualization for model interpretability
-* Comparison of multiple Deep Learning architectures
-* Interactive Gradio-based web interface
-* High-accuracy CNN and Transfer Learning models
-
----
-
-## Dataset
-
-The project uses the **PlantVillage Dataset**, containing:
-
-* 54,000+ labeled plant leaf images
-* 15 disease classes
-* Healthy and infected crop categories
-* Multiple crop species
-
-Dataset includes various crop diseases such as:
-
-* Tomato Early Blight
-* Tomato Late Blight
-* Potato Early Blight
-* Pepper Bell Bacterial Spot
-* Healthy Leaf Classes
-* And more...
-
----
-
-## Models Implemented
-
-This project includes implementation and comparison of multiple Machine Learning and Deep Learning models:
-
-### Classical Machine Learning
-
-* Support Vector Machine (SVM)
-* Random Forest
-* K-Nearest Neighbors (KNN)
-
-### Deep Learning Models
-
-* Custom CNN
-* VGG-style CNN
-* MobileNetV2
-* EfficientNetB0
-* Vision Transformer (ViT)
-* Attention-based CNN with CBAM
-* LSTM-based architectures
-
----
-
-## 📊 Model Performance
-
-| Model                    | Validation Accuracy |
-| ------------------------ | ------------------- |
-| Custom VGG-style CNN     | ~97.5%              |
-| MobileNetV2              | ~93.6%              |
-| Vision Transformer (ViT) | ~93.3%              |
-| LSTM                     | ~91.7%              |
-
-The custom-designed 4-block VGG-style CNN achieved the best overall performance.
-
----
-
-## Technologies Used
-
-* Python
-* TensorFlow
-* Keras
-* PyTorch
-* OpenCV
-* NumPy
-* Pandas
-* Matplotlib
-* Seaborn
-* Scikit-learn
-* Gradio
-* CNN
-* Transfer Learning
-* Vision Transformer (ViT)
-* CBAM Attention Module
-* Grad-CAM
-* Deep Learning
-* Computer Vision
-* Git & GitHub
-
----
-
-## System Architecture
-
-1. Image Upload
-2. Image Preprocessing
-3. Data Augmentation
-4. Feature Extraction
-5. Disease Classification
-6. Confidence Score Generation
-7. Treatment Recommendation
-8. Real-time Prediction Interface
-
----
-
-## Image Processing Pipeline
-
-The system applies several preprocessing techniques:
-
-* Image resizing
-* Normalization
-* Data augmentation
-* Noise reduction
-* Feature extraction
-* Batch processing
-
----
-
-## Advanced Features
-
-### Transfer Learning
-
-Pretrained models such as MobileNetV2 and EfficientNetB0 were fine-tuned for improved classification performance.
-
-### Vision Transformer (ViT)
-
-Implemented Transformer-based image classification using patch embeddings and self-attention mechanisms.
-
-### Attention Mechanism (CBAM)
-
-Integrated Convolutional Block Attention Module (CBAM) to improve feature learning and focus on disease regions.
-
-### Grad-CAM Visualization
-
-Used Grad-CAM for visualizing disease regions and improving model interpretability.
-
----
-
-## 💻 Installation
-
-### Clone Repository
-
-```bash
-git clone https://github.com/hagerah2005/Smart-Agriculture-Crop-Disease-Detection.git
-cd Smart-Agriculture-Crop-Disease-Detection
+```mermaid
+flowchart LR
+ A[Leaf image] --> B[Resize 224x224 and normalize]
+ B --> C[VGG-style CNN]
+ C --> D[Softmax across 15 classes]
+ D --> E[Top-3 predictions]
+ D --> F[Class-indexed guidance]
 ```
 
-### Install Dependencies
+The committed class map includes healthy and diseased pepper, potato and tomato leaves across **15 classes**. The project documentation identifies PlantVillage as the training dataset. The evaluation notebook is provided for the experimental model comparisons; the live app does not automatically train models or generate Grad-CAM heatmaps.
+
+## Repository map
+
+| Path | Purpose |
+|---|---|
+| [Evaluation notebook](plant-disease-final-project-evaluation.ipynb) | Model training/evaluation experiments |
+| [app.py](app.py) | VGG-style model definition, preprocessing and Gradio interface |
+| [class_names.json](class_names.json) | Class order used by the model |
+| [model_from_scratch.pth](model_from_scratch.pth) | Git LFS-tracked checkpoint (~104 MB) |
+
+## Reproduce inference
 
 ```bash
-pip install -r requirements.txt
+git lfs install
+git lfs pull
+pip install torch torchvision gradio Pillow numpy
 ```
 
-### Run Application
+Before running, replace the two absolute Windows paths in `app.py` with local paths to `class_names.json` and `model_from_scratch.pth`. Confirm the checkpoint has been downloaded, not just the LFS pointer. Then run `python app.py` and open the displayed Gradio URL. The existing app enables a share link; use `share=False` for private local testing. The supplied requirements file needs PyTorch/torchvision for this inference script.
 
-```bash
-python app.py
-```
+## Evaluation and limitations
 
----
+Inspect the notebook's saved training/evaluation outputs for model performance. Its large size prevented independent verification of the reported scores during the documentation review, so this README deliberately does not assert a specific accuracy. Controlled leaf images do not represent every field condition, crop or disease. The hardcoded class guidance is informational; confirm diagnosis with a qualified agronomist before taking action.
 
-## Screenshots
-
-### Disease Prediction Interface
-
-(Add screenshot here)
-
-### Model Prediction Results
-
-(Add screenshot here)
-
----
-
-## Future Improvements
-
-* Mobile application deployment
-* Cloud-based AI prediction API
-* Additional crop disease classes
-* IoT sensor integration
-* Real-time drone monitoring
-* Multi-language support
-* Edge AI optimization
-
----
-
-## Applications
-
-* Smart Farming
-* Precision Agriculture
-* Crop Health Monitoring
-* Agricultural Research
-* Automated Disease Detection
-* AI-based Farming Assistance
-
----
-
-## Contributing
-
-Contributions are welcome.
-
-1. Fork the repository
-2. Create a new branch
-3. Commit your changes
-4. Push to your branch
-5. Open a Pull Request
-
----
-
-## 📜 License
-
-This project is licensed under the MIT License.
-
----
-
-
+[License](LICENSE.md)
